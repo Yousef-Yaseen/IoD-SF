@@ -1,0 +1,5 @@
+Active UAVs: 2
+Attack load (Kbps): 0
+PDR (%): 93.9
+Loss (%): 6.1
+Jitter (ms): 23.664

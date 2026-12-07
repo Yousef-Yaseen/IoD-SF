@@ -1,0 +1,109 @@
+<?xml version="1.0"?>
+<!--
+  Framework: IoD-SF
+  Case Study: Aqaba Maritime Logistics and Autonomous UAV Operations
+  Version: 1.0
+  Author: Yousef A. Yaseen
+  Email: y.yaseen@ju.edu.jo
+-->
+<sdf version="1.9">
+
+  <model name="delivery_pad">
+
+    <static>true</static>
+
+    <link name="delivery_pad_link">
+
+      <!-- ================================================= -->
+      <!-- OUTER RED DELIVERY PAD                            -->
+      <!-- ================================================= -->
+
+      <visual name="outer_pad">
+
+        <pose>0 0 0 0 0 0</pose>
+
+        <geometry>
+          <cylinder>
+            <radius>4.0</radius>
+            <length>0.15</length>
+          </cylinder>
+        </geometry>
+
+        <material>
+          <ambient>0.65 0.08 0.05 1</ambient>
+          <diffuse>0.85 0.10 0.08 1</diffuse>
+          <specular>0.10 0.10 0.10 1</specular>
+        </material>
+
+      </visual>
+
+
+      <!-- ================================================= -->
+      <!-- WHITE INNER CIRCLE                                -->
+      <!-- ================================================= -->
+
+      <visual name="inner_circle">
+
+        <pose>0 0 0.09 0 0 0</pose>
+
+        <geometry>
+          <cylinder>
+            <radius>2.7</radius>
+            <length>0.03</length>
+          </cylinder>
+        </geometry>
+
+        <material>
+          <ambient>0.95 0.95 0.95 1</ambient>
+          <diffuse>1.0 1.0 1.0 1</diffuse>
+          <specular>0.10 0.10 0.10 1</specular>
+        </material>
+
+      </visual>
+
+
+      <!-- ================================================= -->
+      <!-- RED CENTER                                        -->
+      <!-- ================================================= -->
+
+      <visual name="center_circle">
+
+        <pose>0 0 0.11 0 0 0</pose>
+
+        <geometry>
+          <cylinder>
+            <radius>2.1</radius>
+            <length>0.03</length>
+          </cylinder>
+        </geometry>
+
+        <material>
+          <ambient>0.65 0.08 0.05 1</ambient>
+          <diffuse>0.85 0.10 0.08 1</diffuse>
+        </material>
+
+      </visual>
+
+
+      <!-- ================================================= -->
+      <!-- COLLISION SURFACE                                 -->
+      <!-- ================================================= -->
+
+      <collision name="delivery_pad_collision">
+
+        <pose>0 0 0 0 0 0</pose>
+
+        <geometry>
+          <cylinder>
+            <radius>4.0</radius>
+            <length>0.15</length>
+          </cylinder>
+        </geometry>
+
+      </collision>
+
+    </link>
+
+  </model>
+
+</sdf>

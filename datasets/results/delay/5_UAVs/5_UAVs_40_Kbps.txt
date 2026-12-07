@@ -1,0 +1,1 @@
+Average End-to-End Delay (ms): 44.900

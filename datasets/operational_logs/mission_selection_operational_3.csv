@@ -1,0 +1,5 @@
+decision_time_s,mission_id,attempt,reason,previous_uav,mission_phase,target_lat,target_lon,uav_id,eligible,eligibility_reason,battery,distance_m,battery_score,proximity_score,pdr,mean_owd_ms,delay_variation_ms,rssi_dbm,cq,cq_ready,suitability_score,selected
+2085.633,mission-1790578118-0001,1,initial_selection,,NOT_STARTED,29.471813,34.975836,2,True,eligible,0.9999465942382812,47.95561586797438,0.9999465942382812,0.6758783667206878,1.0,212.113652,24.79326711111111,-40.046,0.5515211708034189,True,0.7395593679849379,True
+2085.633,mission-1790578118-0001,1,initial_selection,,NOT_STARTED,29.471813,34.975836,3,False,no_status,,,,,,,,,,,,False
+2085.633,mission-1790578118-0001,1,initial_selection,,NOT_STARTED,29.471813,34.975836,4,False,no_status,,,,,,,,,,,,False
+2085.633,mission-1790578118-0001,1,initial_selection,,NOT_STARTED,29.471813,34.975836,5,False,no_status,,,,,,,,,,,,False

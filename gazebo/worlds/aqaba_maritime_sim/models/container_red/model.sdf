@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<!--
+  Framework: IoD-SF
+  Case Study: Aqaba Maritime Logistics and Autonomous UAV Operations
+  Version: 1.0
+  Author: Yousef A. Yaseen
+  Email: y.yaseen@ju.edu.jo
+-->
+<sdf version="1.9">
+
+  <model name="container_red">
+
+    <static>true</static>
+
+    <link name="container">
+
+      <collision name="collision">
+
+        <geometry>
+          <box>
+            <size>12.2 2.44 2.59</size>
+          </box>
+        </geometry>
+
+      </collision>
+
+      <visual name="visual">
+
+        <geometry>
+          <box>
+            <size>12.2 2.44 2.59</size>
+          </box>
+        </geometry>
+
+        <material>
+          <ambient>0.45 0.08 0.05 1</ambient>
+          <diffuse>0.65 0.12 0.08 1</diffuse>
+        </material>
+
+      </visual>
+
+    </link>
+
+  </model>
+
+</sdf>

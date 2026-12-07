@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<!--
+  Framework: IoD-SF
+  Case Study: Aqaba Maritime Logistics and Autonomous UAV Operations
+  Version: 1.0
+  Author: Yousef A. Yaseen
+  Email: y.yaseen@ju.edu.jo
+-->
+<sdf version="1.9">
+
+  <model name="pickup_pad">
+
+    <static>true</static>
+
+    <link name="pickup_pad">
+
+      <visual name="base">
+
+        <geometry>
+          <cylinder>
+            <radius>4</radius>
+            <length>0.15</length>
+          </cylinder>
+        </geometry>
+
+        <material>
+          <ambient>0.10 0.65 0.15 1</ambient>
+          <diffuse>0.10 0.80 0.20 1</diffuse>
+        </material>
+
+      </visual>
+
+      <visual name="center">
+
+        <pose>0 0 0.09 0 0 0</pose>
+
+        <geometry>
+          <cylinder>
+            <radius>1.2</radius>
+            <length>0.03</length>
+          </cylinder>
+        </geometry>
+
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+        </material>
+
+      </visual>
+
+    </link>
+
+  </model>
+
+</sdf>

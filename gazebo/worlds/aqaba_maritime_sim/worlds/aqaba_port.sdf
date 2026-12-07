@@ -1,0 +1,1467 @@
+<?xml version="1.0"?>
+<!--
+  Framework: IoD-SF
+  Case Study: Aqaba Maritime Logistics and Autonomous UAV Operations
+  Version: 1.0
+  Author: Yousef A. Yaseen
+  Email: y.yaseen@ju.edu.jo
+-->
+
+<sdf version="1.9">
+
+  <world name="aqaba_port">
+
+
+    <!-- ========================================================= -->
+    <!-- PHYSICS                                                   -->
+    <!-- ========================================================= -->
+
+    <physics name="physics" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+
+    <!-- ========================================================= -->
+    <!-- SCENE                                                     -->
+    <!-- ========================================================= -->
+
+    <scene>
+      <ambient>0.62 0.62 0.62 1</ambient>
+      <background>0.48 0.72 0.92 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+
+    <!-- ========================================================= -->
+    <!-- SUN                                                       -->
+    <!-- ========================================================= -->
+
+    <light type="directional" name="sun">
+
+      <pose>0 0 180 0 0 0</pose>
+
+      <diffuse>1.0 0.96 0.88 1</diffuse>
+      <specular>0.25 0.25 0.25 1</specular>
+
+      <direction>-0.45 0.20 -0.90</direction>
+
+      <cast_shadows>true</cast_shadows>
+
+    </light>
+
+
+    <!-- ========================================================= -->
+    <!-- SEA                                                       -->
+    <!-- ========================================================= -->
+
+    <model name="sea">
+
+      <static>true</static>
+
+      <pose>260 0 -0.60 0 0 0</pose>
+
+      <link name="sea_link">
+
+        <visual name="sea_visual">
+
+          <geometry>
+            <box>
+              <size>1200 900 1</size>
+            </box>
+          </geometry>
+
+          <material>
+
+            <ambient>0.015 0.15 0.25 1</ambient>
+            <diffuse>0.01 0.34 0.52 1</diffuse>
+            <specular>0.55 0.55 0.55 1</specular>
+
+          </material>
+
+        </visual>
+
+      </link>
+
+    </model>
+
+
+    <!-- ========================================================= -->
+    <!-- MAIN INDUSTRIAL LAND MASS                                 -->
+    <!-- ========================================================= -->
+
+    <model name="industrial_land">
+
+      <static>true</static>
+
+      <pose>-120 0 1.0 0 0 0</pose>
+
+      <link name="land_link">
+
+        <collision name="collision">
+
+          <geometry>
+            <box>
+              <size>260 280 2</size>
+            </box>
+          </geometry>
+
+        </collision>
+
+        <visual name="visual">
+
+          <geometry>
+            <box>
+              <size>260 280 2</size>
+            </box>
+          </geometry>
+
+          <material>
+
+            <ambient>0.48 0.42 0.32 1</ambient>
+            <diffuse>0.60 0.54 0.42 1</diffuse>
+
+          </material>
+
+        </visual>
+
+      </link>
+
+    </model>
+
+
+    <!-- ========================================================= -->
+    <!-- NORTH COAST EXTENSION                                     -->
+    <!-- ========================================================= -->
+
+    <model name="coast_north">
+
+      <static>true</static>
+
+      <pose>-10 110 1.0 0 0 -0.10</pose>
+
+      <link name="coast_link">
+
+        <collision name="collision">
+
+          <geometry>
+            <box>
+              <size>150 75 2</size>
+            </box>
+          </geometry>
+
+        </collision>
+
+        <visual name="visual">
+
+          <geometry>
+            <box>
+              <size>150 75 2</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.50 0.44 0.34 1</ambient>
+            <diffuse>0.62 0.56 0.44 1</diffuse>
+          </material>
+
+        </visual>
+
+      </link>
+
+    </model>
+
+
+    <!-- ========================================================= -->
+    <!-- SOUTH COAST EXTENSION                                     -->
+    <!-- ========================================================= -->
+
+    <model name="coast_south">
+
+      <static>true</static>
+
+      <pose>-10 -110 1.0 0 0 0.12</pose>
+
+      <link name="coast_link">
+
+        <collision name="collision">
+
+          <geometry>
+            <box>
+              <size>150 75 2</size>
+            </box>
+          </geometry>
+
+        </collision>
+
+        <visual name="visual">
+
+          <geometry>
+            <box>
+              <size>150 75 2</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.50 0.44 0.34 1</ambient>
+            <diffuse>0.62 0.56 0.44 1</diffuse>
+          </material>
+
+        </visual>
+
+      </link>
+
+    </model>
+
+
+    <!-- ========================================================= -->
+    <!-- MAIN TERMINAL APRON                                       -->
+    <!-- ========================================================= -->
+
+    <model name="terminal_apron">
+
+      <static>true</static>
+
+      <pose>-10 0 2.2 0 0 0</pose>
+
+      <link name="apron_link">
+
+        <collision name="collision">
+
+          <geometry>
+            <box>
+              <size>70 190 2.4</size>
+            </box>
+          </geometry>
+
+        </collision>
+
+        <visual name="visual">
+
+          <geometry>
+            <box>
+              <size>70 190 2.4</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.46 0.46 0.43 1</ambient>
+            <diffuse>0.62 0.62 0.58 1</diffuse>
+          </material>
+
+        </visual>
+
+      </link>
+
+    </model>
+
+
+    <!-- ========================================================= -->
+    <!-- MAIN PIER                                                 -->
+    <!-- ========================================================= -->
+
+    <model name="main_pier">
+
+      <static>true</static>
+
+      <pose>60 -28 2.1 0 0 0</pose>
+
+      <link name="pier_link">
+
+        <collision name="collision">
+
+          <geometry>
+            <box>
+              <size>120 28 2.2</size>
+            </box>
+          </geometry>
+
+        </collision>
+
+        <visual name="visual">
+
+          <geometry>
+            <box>
+              <size>120 28 2.2</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.43 0.43 0.41 1</ambient>
+            <diffuse>0.58 0.58 0.55 1</diffuse>
+          </material>
+
+        </visual>
+
+      </link>
+
+    </model>
+
+
+    <!-- ========================================================= -->
+    <!-- SECONDARY PIER                                            -->
+    <!-- ========================================================= -->
+
+    <model name="secondary_pier">
+
+      <static>true</static>
+
+      <pose>48 62 2.0 0 0 0.06</pose>
+
+      <link name="pier_link">
+
+        <collision name="collision">
+
+          <geometry>
+            <box>
+              <size>90 22 2</size>
+            </box>
+          </geometry>
+
+        </collision>
+
+        <visual name="visual">
+
+          <geometry>
+            <box>
+              <size>90 22 2</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.44 0.44 0.42 1</ambient>
+            <diffuse>0.59 0.59 0.56 1</diffuse>
+          </material>
+
+        </visual>
+
+      </link>
+
+    </model>
+
+
+    <!-- ========================================================= -->
+    <!-- END PLATFORM                                              -->
+    <!-- ========================================================= -->
+
+    <model name="pier_end_platform">
+
+      <static>true</static>
+
+      <pose>122 -28 2.15 0 0 0</pose>
+
+      <link name="platform_link">
+
+        <collision name="collision">
+
+          <geometry>
+            <box>
+              <size>28 46 2.3</size>
+            </box>
+          </geometry>
+
+        </collision>
+
+        <visual name="visual">
+
+          <geometry>
+            <box>
+              <size>28 46 2.3</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.43 0.43 0.41 1</ambient>
+            <diffuse>0.58 0.58 0.55 1</diffuse>
+          </material>
+
+        </visual>
+
+      </link>
+
+    </model>
+
+
+    <!-- ========================================================= -->
+    <!-- BERTH EDGE                                                -->
+    <!-- ========================================================= -->
+
+    <model name="berth_edge">
+
+      <static>true</static>
+
+      <pose>25.2 0 3.1 0 0 0</pose>
+
+      <link name="edge_link">
+
+        <visual name="visual">
+
+          <geometry>
+            <box>
+              <size>0.7 185 0.4</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.10 0.10 0.10 1</ambient>
+            <diffuse>0.16 0.16 0.16 1</diffuse>
+          </material>
+
+        </visual>
+
+      </link>
+
+    </model>
+
+
+    <!-- ========================================================= -->
+    <!-- QUAY SAFETY LINE                                          -->
+    <!-- ========================================================= -->
+
+    <model name="quay_safety_line">
+
+      <static>true</static>
+
+      <pose>22.2 0 3.43 0 0 0</pose>
+
+      <link name="line_link">
+
+        <visual name="visual">
+
+          <geometry>
+            <box>
+              <size>0.55 180 0.035</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.90 0.68 0.02 1</ambient>
+            <diffuse>1.0 0.82 0.02 1</diffuse>
+          </material>
+
+        </visual>
+
+      </link>
+
+    </model>
+
+
+    <!-- ========================================================= -->
+    <!-- TERMINAL ACCESS ROAD                                      -->
+    <!-- ========================================================= -->
+
+    <model name="terminal_access_road">
+
+      <static>true</static>
+
+      <pose>-75 0 2.08 0 0 0</pose>
+
+      <link name="road_link">
+
+        <visual name="visual">
+
+          <geometry>
+            <box>
+              <size>32 230 0.15</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.17 0.17 0.17 1</ambient>
+            <diffuse>0.22 0.22 0.22 1</diffuse>
+          </material>
+
+        </visual>
+
+      </link>
+
+    </model>
+
+
+    <!-- ========================================================= -->
+    <!-- ROAD EDGE MARKINGS                                        -->
+    <!-- ========================================================= -->
+
+    <model name="road_markings">
+
+      <static>true</static>
+
+      <link name="markings_link">
+
+        <visual name="line_1">
+
+          <pose>-66 0 2.17 0 0 0</pose>
+
+          <geometry>
+            <box>
+              <size>0.22 220 0.025</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.85 0.85 0.80 1</ambient>
+            <diffuse>0.95 0.95 0.90 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <visual name="line_2">
+
+          <pose>-84 0 2.17 0 0 0</pose>
+
+          <geometry>
+            <box>
+              <size>0.22 220 0.025</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.85 0.85 0.80 1</ambient>
+            <diffuse>0.95 0.95 0.90 1</diffuse>
+          </material>
+
+        </visual>
+
+      </link>
+
+    </model>
+
+
+    <!-- ========================================================= -->
+    <!-- WAREHOUSE                                                 -->
+    <!-- ========================================================= -->
+
+    <include>
+
+      <uri>model://warehouse</uri>
+
+      <name>warehouse_main</name>
+
+      <pose>-120 -20 2.1 0 0 0</pose>
+
+    </include>
+
+
+    <!-- ========================================================= -->
+    <!-- TERMINAL OPERATIONS BUILDING                              -->
+    <!-- ========================================================= -->
+
+    <model name="terminal_operations_building">
+
+      <static>true</static>
+
+      <pose>-128 55 6 0 0 0</pose>
+
+      <link name="building_link">
+
+        <collision name="collision">
+
+          <geometry>
+            <box>
+              <size>24 16 8</size>
+            </box>
+          </geometry>
+
+        </collision>
+
+        <visual name="building_visual">
+
+          <geometry>
+            <box>
+              <size>24 16 8</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.58 0.58 0.56 1</ambient>
+            <diffuse>0.73 0.73 0.70 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <visual name="window_strip">
+
+          <pose>12.02 0 1.1 0 0 0</pose>
+
+          <geometry>
+            <box>
+              <size>0.08 11 2.2</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.04 0.13 0.22 1</ambient>
+            <diffuse>0.06 0.22 0.36 1</diffuse>
+            <specular>0.50 0.50 0.50 1</specular>
+          </material>
+
+        </visual>
+
+      </link>
+
+    </model>
+
+
+    <!-- ========================================================= -->
+    <!-- CORRECTED TANK FARM                                       -->
+    <!-- MOVED FAR FROM WAREHOUSE                                  -->
+    <!-- ========================================================= -->
+
+    <model name="tank_farm">
+
+      <static>true</static>
+
+      <link name="tank_link">
+
+
+        <visual name="tank_1">
+
+          <pose>-205 -105 6 0 0 0</pose>
+
+          <geometry>
+            <cylinder>
+              <radius>7</radius>
+              <length>10</length>
+            </cylinder>
+          </geometry>
+
+          <material>
+            <ambient>0.78 0.78 0.74 1</ambient>
+            <diffuse>0.90 0.90 0.86 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <visual name="tank_2">
+
+          <pose>-185 -105 6 0 0 0</pose>
+
+          <geometry>
+            <cylinder>
+              <radius>7</radius>
+              <length>10</length>
+            </cylinder>
+          </geometry>
+
+          <material>
+            <ambient>0.78 0.78 0.74 1</ambient>
+            <diffuse>0.90 0.90 0.86 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <visual name="tank_3">
+
+          <pose>-165 -105 6 0 0 0</pose>
+
+          <geometry>
+            <cylinder>
+              <radius>7</radius>
+              <length>10</length>
+            </cylinder>
+          </geometry>
+
+          <material>
+            <ambient>0.78 0.78 0.74 1</ambient>
+            <diffuse>0.90 0.90 0.86 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <visual name="tank_4">
+
+          <pose>-205 -84 6 0 0 0</pose>
+
+          <geometry>
+            <cylinder>
+              <radius>7</radius>
+              <length>10</length>
+            </cylinder>
+          </geometry>
+
+          <material>
+            <ambient>0.78 0.78 0.74 1</ambient>
+            <diffuse>0.90 0.90 0.86 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <visual name="tank_5">
+
+          <pose>-185 -84 6 0 0 0</pose>
+
+          <geometry>
+            <cylinder>
+              <radius>7</radius>
+              <length>10</length>
+            </cylinder>
+          </geometry>
+
+          <material>
+            <ambient>0.78 0.78 0.74 1</ambient>
+            <diffuse>0.90 0.90 0.86 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <visual name="tank_6">
+
+          <pose>-165 -84 6 0 0 0</pose>
+
+          <geometry>
+            <cylinder>
+              <radius>7</radius>
+              <length>10</length>
+            </cylinder>
+          </geometry>
+
+          <material>
+            <ambient>0.78 0.78 0.74 1</ambient>
+            <diffuse>0.90 0.90 0.86 1</diffuse>
+          </material>
+
+        </visual>
+
+
+      </link>
+
+    </model>
+
+
+    <!-- ========================================================= -->
+    <!-- CONTAINER YARD                                            -->
+    <!-- ========================================================= -->
+
+    <include>
+      <uri>model://container_red</uri>
+      <name>container_01</name>
+      <pose>-25 -70 4.60 0 0 1.5708</pose>
+    </include>
+
+    <include>
+      <uri>model://container_blue</uri>
+      <name>container_02</name>
+      <pose>-25 -56 4.60 0 0 1.5708</pose>
+    </include>
+
+    <include>
+      <uri>model://container_white</uri>
+      <name>container_03</name>
+      <pose>-25 -42 4.60 0 0 1.5708</pose>
+    </include>
+
+    <include>
+      <uri>model://container_red</uri>
+      <name>container_04</name>
+      <pose>-25 46 4.60 0 0 1.5708</pose>
+    </include>
+
+    <include>
+      <uri>model://container_blue</uri>
+      <name>container_05</name>
+      <pose>-25 60 4.60 0 0 1.5708</pose>
+    </include>
+
+    <include>
+      <uri>model://container_white</uri>
+      <name>container_06</name>
+      <pose>-25 74 4.60 0 0 1.5708</pose>
+    </include>
+
+
+    <!-- Upper layer -->
+
+    <include>
+      <uri>model://container_blue</uri>
+      <name>container_07_upper</name>
+      <pose>-25 -70 7.19 0 0 1.5708</pose>
+    </include>
+
+    <include>
+      <uri>model://container_red</uri>
+      <name>container_08_upper</name>
+      <pose>-25 -56 7.19 0 0 1.5708</pose>
+    </include>
+
+    <include>
+      <uri>model://container_blue</uri>
+      <name>container_09_upper</name>
+      <pose>-25 60 7.19 0 0 1.5708</pose>
+    </include>
+
+
+    <!-- ========================================================= -->
+    <!-- SHORE UAV PICKUP                                          -->
+    <!-- ========================================================= -->
+
+    <include>
+
+      <uri>model://pickup_pad</uri>
+
+      <name>shore_pickup</name>
+
+      <pose>-38 8 3.40 0 0 0</pose>
+
+    </include>
+
+
+    <!-- ========================================================= -->
+    <!-- PICKUP SAFETY ZONE                                        -->
+    <!-- ========================================================= -->
+
+    <model name="pickup_safety_zone">
+
+      <static>true</static>
+
+      <pose>-38 8 3.30 0 0 0</pose>
+
+      <link name="zone_link">
+
+        <visual name="zone_visual">
+
+          <geometry>
+            <cylinder>
+              <radius>6</radius>
+              <length>0.03</length>
+            </cylinder>
+          </geometry>
+
+          <material>
+            <ambient>0.90 0.75 0.05 0.35</ambient>
+            <diffuse>1.0 0.85 0.08 0.35</diffuse>
+          </material>
+
+        </visual>
+
+      </link>
+
+    </model>
+
+
+    <!-- ========================================================= -->
+    <!-- SHIP-TO-SHORE GANTRY CRANE 1                              -->
+    <!-- ========================================================= -->
+
+    <model name="sts_crane_1">
+
+      <static>true</static>
+
+      <pose>14 -55 3.5 0 0 0</pose>
+
+      <link name="crane_link">
+
+
+        <!-- LAND-SIDE FRONT LEGS -->
+
+        <visual name="leg_front_1">
+
+          <pose>-8 -7 15 0 0 0</pose>
+
+          <geometry>
+            <box>
+              <size>1.8 1.8 30</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.04 0.12 0.26 1</ambient>
+            <diffuse>0.06 0.22 0.50 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <visual name="leg_front_2">
+
+          <pose>-8 7 15 0 0 0</pose>
+
+          <geometry>
+            <box>
+              <size>1.8 1.8 30</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.04 0.12 0.26 1</ambient>
+            <diffuse>0.06 0.22 0.50 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <!-- SEA-SIDE LEGS -->
+
+        <visual name="leg_sea_1">
+
+          <pose>8 -7 15 0 0 0</pose>
+
+          <geometry>
+            <box>
+              <size>1.8 1.8 30</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.04 0.12 0.26 1</ambient>
+            <diffuse>0.06 0.22 0.50 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <visual name="leg_sea_2">
+
+          <pose>8 7 15 0 0 0</pose>
+
+          <geometry>
+            <box>
+              <size>1.8 1.8 30</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.04 0.12 0.26 1</ambient>
+            <diffuse>0.06 0.22 0.50 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <!-- TOP GANTRY -->
+
+        <visual name="upper_bridge">
+
+          <pose>0 0 29 0 0 0</pose>
+
+          <geometry>
+            <box>
+              <size>18 17 2</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.04 0.12 0.26 1</ambient>
+            <diffuse>0.06 0.22 0.50 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <!-- BOOM -->
+
+        <visual name="boom">
+
+          <pose>32 0 31 0 0 0</pose>
+
+          <geometry>
+            <box>
+              <size>64 2.2 2.2</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.04 0.12 0.26 1</ambient>
+            <diffuse>0.06 0.22 0.50 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <!-- REAR BOOM -->
+
+        <visual name="rear_boom">
+
+          <pose>-18 0 31 0 0 0</pose>
+
+          <geometry>
+            <box>
+              <size>20 2 2</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.04 0.12 0.26 1</ambient>
+            <diffuse>0.06 0.22 0.50 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <!-- TROLLEY -->
+
+        <visual name="trolley">
+
+          <pose>20 0 29 0 0 0</pose>
+
+          <geometry>
+            <box>
+              <size>5 5 2</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.55 0.10 0.05 1</ambient>
+            <diffuse>0.80 0.15 0.08 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <!-- HOIST CABLE -->
+
+        <visual name="hoist">
+
+          <pose>20 0 20 0 0 0</pose>
+
+          <geometry>
+            <cylinder>
+              <radius>0.12</radius>
+              <length>16</length>
+            </cylinder>
+          </geometry>
+
+          <material>
+            <ambient>0.06 0.06 0.06 1</ambient>
+            <diffuse>0.10 0.10 0.10 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <!-- SPREADER -->
+
+        <visual name="spreader">
+
+          <pose>20 0 12 0 0 0</pose>
+
+          <geometry>
+            <box>
+              <size>6.5 2.8 0.6</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.85 0.60 0.02 1</ambient>
+            <diffuse>1.0 0.75 0.02 1</diffuse>
+          </material>
+
+        </visual>
+
+
+      </link>
+
+    </model>
+
+
+    <!-- ========================================================= -->
+    <!-- SHIP-TO-SHORE GANTRY CRANE 2                              -->
+    <!-- ========================================================= -->
+
+    <model name="sts_crane_2">
+
+      <static>true</static>
+
+      <pose>14 25 3.5 0 0 0</pose>
+
+      <link name="crane_link">
+
+
+        <visual name="leg_front_1">
+
+          <pose>-8 -7 15 0 0 0</pose>
+
+          <geometry>
+            <box>
+              <size>1.8 1.8 30</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.04 0.12 0.26 1</ambient>
+            <diffuse>0.06 0.22 0.50 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <visual name="leg_front_2">
+
+          <pose>-8 7 15 0 0 0</pose>
+
+          <geometry>
+            <box>
+              <size>1.8 1.8 30</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.04 0.12 0.26 1</ambient>
+            <diffuse>0.06 0.22 0.50 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <visual name="leg_sea_1">
+
+          <pose>8 -7 15 0 0 0</pose>
+
+          <geometry>
+            <box>
+              <size>1.8 1.8 30</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.04 0.12 0.26 1</ambient>
+            <diffuse>0.06 0.22 0.50 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <visual name="leg_sea_2">
+
+          <pose>8 7 15 0 0 0</pose>
+
+          <geometry>
+            <box>
+              <size>1.8 1.8 30</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.04 0.12 0.26 1</ambient>
+            <diffuse>0.06 0.22 0.50 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <visual name="upper_bridge">
+
+          <pose>0 0 29 0 0 0</pose>
+
+          <geometry>
+            <box>
+              <size>18 17 2</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.04 0.12 0.26 1</ambient>
+            <diffuse>0.06 0.22 0.50 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <visual name="boom">
+
+          <pose>32 0 31 0 0 0</pose>
+
+          <geometry>
+            <box>
+              <size>64 2.2 2.2</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.04 0.12 0.26 1</ambient>
+            <diffuse>0.06 0.22 0.50 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <visual name="rear_boom">
+
+          <pose>-18 0 31 0 0 0</pose>
+
+          <geometry>
+            <box>
+              <size>20 2 2</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.04 0.12 0.26 1</ambient>
+            <diffuse>0.06 0.22 0.50 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <visual name="trolley">
+
+          <pose>20 0 29 0 0 0</pose>
+
+          <geometry>
+            <box>
+              <size>5 5 2</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.55 0.10 0.05 1</ambient>
+            <diffuse>0.80 0.15 0.08 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <visual name="hoist">
+
+          <pose>20 0 20 0 0 0</pose>
+
+          <geometry>
+            <cylinder>
+              <radius>0.12</radius>
+              <length>16</length>
+            </cylinder>
+          </geometry>
+
+          <material>
+            <ambient>0.06 0.06 0.06 1</ambient>
+            <diffuse>0.10 0.10 0.10 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <visual name="spreader">
+
+          <pose>20 0 12 0 0 0</pose>
+
+          <geometry>
+            <box>
+              <size>6.5 2.8 0.6</size>
+            </box>
+          </geometry>
+
+          <material>
+            <ambient>0.85 0.60 0.02 1</ambient>
+            <diffuse>1.0 0.75 0.02 1</diffuse>
+          </material>
+
+        </visual>
+
+
+      </link>
+
+    </model>
+
+
+    <!-- ========================================================= -->
+    <!-- BERTH BOLLARDS                                            -->
+    <!-- ========================================================= -->
+
+    <model name="berth_bollards">
+
+      <static>true</static>
+
+      <link name="bollards_link">
+
+        <visual name="bollard_1">
+
+          <pose>19 -80 4 0 0 0</pose>
+
+          <geometry>
+            <cylinder>
+              <radius>0.45</radius>
+              <length>1.0</length>
+            </cylinder>
+          </geometry>
+
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <visual name="bollard_2">
+
+          <pose>19 -50 4 0 0 0</pose>
+
+          <geometry>
+            <cylinder>
+              <radius>0.45</radius>
+              <length>1.0</length>
+            </cylinder>
+          </geometry>
+
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <visual name="bollard_3">
+
+          <pose>19 -20 4 0 0 0</pose>
+
+          <geometry>
+            <cylinder>
+              <radius>0.45</radius>
+              <length>1.0</length>
+            </cylinder>
+          </geometry>
+
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <visual name="bollard_4">
+
+          <pose>19 20 4 0 0 0</pose>
+
+          <geometry>
+            <cylinder>
+              <radius>0.45</radius>
+              <length>1.0</length>
+            </cylinder>
+          </geometry>
+
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <visual name="bollard_5">
+
+          <pose>19 50 4 0 0 0</pose>
+
+          <geometry>
+            <cylinder>
+              <radius>0.45</radius>
+              <length>1.0</length>
+            </cylinder>
+          </geometry>
+
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+
+        </visual>
+
+
+        <visual name="bollard_6">
+
+          <pose>19 80 4 0 0 0</pose>
+
+          <geometry>
+            <cylinder>
+              <radius>0.45</radius>
+              <length>1.0</length>
+            </cylinder>
+          </geometry>
+
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+
+        </visual>
+
+      </link>
+
+    </model>
+
+
+    <!-- ========================================================= -->
+    <!-- CHECKPOINT 1                                              -->
+    <!-- ========================================================= -->
+
+    <include>
+
+      <uri>model://cp_marker</uri>
+
+      <name>checkpoint_1</name>
+
+      <pose>95 -5 0.1 0 0 0</pose>
+
+    </include>
+
+
+    <!-- ========================================================= -->
+    <!-- CHECKPOINT 2                                              -->
+    <!-- ========================================================= -->
+
+    <include>
+
+      <uri>model://cp_marker</uri>
+
+      <name>checkpoint_2</name>
+
+      <pose>170 5 0.1 0 0 0</pose>
+
+    </include>
+
+
+    <!-- ========================================================= -->
+    <!-- CHECKPOINT 3                                              -->
+    <!-- ========================================================= -->
+
+    <include>
+
+      <uri>model://cp_marker</uri>
+
+      <name>checkpoint_3</name>
+
+      <pose>245 10 0.1 0 0 0</pose>
+
+    </include>
+
+
+    <!-- ========================================================= -->
+    <!-- REALISTIC CARGO VESSEL                                    -->
+    <!-- ========================================================= -->
+
+    <include>
+
+      <uri>model://cargo_ship_realistic</uri>
+
+      <name>cargo_vessel</name>
+
+      <pose>340 10 0 0 0 0</pose>
+
+    </include>
+
+
+    <!-- ========================================================= -->
+    <!-- VESSEL DELIVERY PAD                                       -->
+    <!-- ========================================================= -->
+
+    <include>
+
+      <uri>model://delivery_pad</uri>
+
+      <name>vessel_delivery_pad</name>
+
+      <pose>340 24 8.0 0 0 0</pose>
+
+    </include>
+
+
+  </world>
+
+</sdf>
